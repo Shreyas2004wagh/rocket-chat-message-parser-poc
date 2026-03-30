@@ -2,6 +2,7 @@ import { AstMismatch, MessageAst, Node, ParserName } from './types';
 import { DATASET_GROUPS } from './dataset';
 import { createChevrotainParser } from './chevrotainParser';
 import { createHandwrittenParser } from './handwrittenParser';
+import { createPeggyParser } from './peggyParser';
 
 const compareNode = (
   left: Node,
@@ -149,22 +150,26 @@ const formatMismatch = (mismatch: AstMismatch): string => {
 const runCli = (): void => {
   const handwritten = createHandwrittenParser();
   const chevrotain = createChevrotainParser();
+  const peggy = createPeggyParser();
   const mismatches: AstMismatch[] = [];
 
   for (const group of DATASET_GROUPS) {
     for (const input of group.messages) {
-      const left = handwritten.parse(input).ast;
-      const right = chevrotain.parse(input).ast;
-      const mismatch = compareAst(
-        left,
-        right,
-        handwritten.name,
-        chevrotain.name,
-        input,
-        group.name
-      );
-      if (mismatch) {
-        mismatches.push(mismatch);
+      const baseline = handwritten.parse(input).ast;
+      const candidates = [chevrotain, peggy];
+
+      for (const candidate of candidates) {
+        const mismatch = compareAst(
+          baseline,
+          candidate.parse(input).ast,
+          handwritten.name,
+          candidate.name,
+          input,
+          group.name
+        );
+        if (mismatch) {
+          mismatches.push(mismatch);
+        }
       }
     }
   }

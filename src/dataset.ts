@@ -36,7 +36,7 @@ export const DATASET_GROUPS: DatasetGroup[] = [
     iterationCount: 10000,
     messages: [
       'Release summary for @platform: *Phase one complete* with dashboards at https://docs.rocket.chat and follow-up tasks in https://github.com/RocketChat/Rocket.Chat/issues. Please keep _incident notes_ updated and react with :rocket: once validation finishes. Also notify @release-managers if anything looks off.',
-      'Embedded widget review: @frontend please check *responsive layout behavior*, _keyboard navigation_, message composer spacing, and toast visibility on narrow screens. Repro steps and assets live at https://github.com/RocketChat/EmbeddedChat and design notes are in https://developer.rocket.chat. Final sign-off emoji is :white_check_mark:.',
+      'Embedded widget review: @frontend please check *responsive layout behavior*, _keyboard navigation_, message composer spacing, and toast visibility on narrow screens. Repro steps and assets live at https://github.com/RocketChat/EmbeddedChat and design notes are in https://developer.rocket.chat with final sign-off emoji :white_check_mark:.',
       'Parser benchmark candidate: compare *plain text throughput*, _format-heavy inputs_, mention scanning for @alice and @bob, emoji handling like :smile: and :rocket:, and long URLs such as https://github.com/RocketChat/Rocket.Chat/pull/39477. Document every observation before posting the update to @mentors.',
     ],
   },

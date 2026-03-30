@@ -41,7 +41,7 @@ export type MessageAst = {
   children: Node[];
 };
 
-export type ParserName = 'handwritten' | 'chevrotain';
+export type ParserName = 'handwritten' | 'chevrotain' | 'peggy';
 
 export type DatasetGroupName = 'short' | 'medium' | 'long' | 'malformed';
 

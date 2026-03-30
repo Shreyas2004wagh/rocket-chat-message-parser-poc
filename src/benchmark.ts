@@ -3,6 +3,7 @@ import { createChevrotainParser } from './chevrotainParser';
 import { compareAst } from './compareAst';
 import { DATASET_GROUPS } from './dataset';
 import { createHandwrittenParser } from './handwrittenParser';
+import { createPeggyParser } from './peggyParser';
 import { DatasetGroup, MessageParser, ParserName } from './types';
 
 const pad = (value: string | number, width: number): string =>
@@ -13,7 +14,7 @@ const formatUs = (value: number): string => (value * 1000).toFixed(2);
 const formatOps = (value: number): string => value.toFixed(0);
 
 const runCorrectnessCheck = (parsers: MessageParser[]): boolean => {
-  const [handwritten, chevrotain] = parsers;
+  const [baseline, ...candidates] = parsers;
   let mismatchCount = 0;
 
   console.log('=== Correctness Summary ===');
@@ -22,20 +23,22 @@ const runCorrectnessCheck = (parsers: MessageParser[]): boolean => {
     let groupMismatchCount = 0;
 
     for (const input of group.messages) {
-      const left = handwritten.parse(input).ast;
-      const right = chevrotain.parse(input).ast;
-      const mismatch = compareAst(
-        left,
-        right,
-        handwritten.name,
-        chevrotain.name,
-        input,
-        group.name
-      );
+      const left = baseline.parse(input).ast;
 
-      if (mismatch) {
-        mismatchCount += 1;
-        groupMismatchCount += 1;
+      for (const candidate of candidates) {
+        const mismatch = compareAst(
+          left,
+          candidate.parse(input).ast,
+          baseline.name,
+          candidate.name,
+          input,
+          group.name
+        );
+
+        if (mismatch) {
+          mismatchCount += 1;
+          groupMismatchCount += 1;
+        }
       }
     }
 
@@ -128,6 +131,7 @@ const main = (): void => {
   const parsers: MessageParser[] = [
     createHandwrittenParser(),
     createChevrotainParser(),
+    createPeggyParser(),
   ];
 
   const correctnessPassed = runCorrectnessCheck(parsers);

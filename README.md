@@ -1,9 +1,10 @@
 # Message Parser PoC Benchmark
 
-A small TypeScript proof of concept that compares two parser implementations for a Rocket.Chat-style message subset:
+A small TypeScript proof of concept that compares three parser implementations for a Rocket.Chat-style message subset:
 
 - a hand-written cursor-based parser
 - a Chevrotain-based parser using an internal DSL
+- a reduced Peggy baseline for the same subset
 
 The goal is to compare:
 
@@ -23,7 +24,7 @@ The goal is to compare:
 
 ## Parsing Scope
 
-Both parsers implement the same subset:
+All three parsers implement the same subset:
 
 - plain text
 - bold text using `*text*`
@@ -123,13 +124,13 @@ Those sections are the most useful screenshots for a proposal.
 
 Use the output from `npm run benchmark` to copy the numbers into a small proposal table like this:
 
-| Dataset | Handwritten total ms | Handwritten ops/sec | Chevrotain total ms | Chevrotain ops/sec |
-| --- | ---: | ---: | ---: | ---: |
-| Short | 81.27 | 984,342 | 345.75 | 231,380 |
-| Medium | 67.35 | 593,897 | 465.15 | 85,993 |
-| Long | 152.03 | 197,325 | 1023.03 | 29,325 |
-| Malformed | 40.39 | 1,980,580 | 438.74 | 182,339 |
-| Overall | 265.26 | 867,089 | 2515.00 | 91,451 |
+| Dataset | Handwritten total ms | Handwritten ops/sec | Chevrotain total ms | Chevrotain ops/sec | Peggy total ms | Peggy ops/sec |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Short | 100.99 | 792,124 | 519.29 | 154,057 | 587.57 | 136,154 |
+| Medium | 85.88 | 465,752 | 694.76 | 57,573 | 760.99 | 52,563 |
+| Long | 168.31 | 178,243 | 1566.37 | 19,153 | 1183.75 | 25,343 |
+| Malformed | 58.97 | 1,356,523 | 475.57 | 168,221 | 446.54 | 179,157 |
+| Overall | 340.88 | 674,726 | 3064.22 | 75,060 | 2704.38 | 85,047 |
 
 These numbers are from one local run and should be refreshed on your machine before you use them in the proposal.
 
@@ -139,6 +140,7 @@ These numbers are from one local run and should be refreshed on your machine bef
 
 - The hand-written parser offers direct control over cursor movement, fallback behavior, and AST construction. It is compact, fast to inspect, and likely easier to optimize on hot paths.
 - The Chevrotain parser makes syntax rules more declarative through its internal DSL. That can help readability when grammars grow, especially if syntax and semantics are kept separate.
+- The reduced Peggy baseline is useful for comparison because it reflects the current generator-style direction, but even this small subset is harder to tune precisely once grammar behavior and semantic actions are coupled together.
 - For a small grammar subset, the handwritten parser is simpler overall. For larger grammars, Chevrotain's rule structure and parser tooling may become more valuable.
 
 ### Fault tolerance behavior
