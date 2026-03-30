@@ -1,0 +1,19 @@
+{
+  "name": "message-parser-poc",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Proof-of-concept benchmark comparing a handwritten TypeScript parser against a Chevrotain parser for a Rocket.Chat-style message subset.",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "benchmark": "npm run build && node dist/benchmark.js",
+    "compare": "npm run build && node dist/compareAst.js",
+    "examples": "npm run build && node dist/runExamples.js"
+  },
+  "dependencies": {
+    "chevrotain": "^11.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "typescript": "^5.8.2"
+  }
+}
