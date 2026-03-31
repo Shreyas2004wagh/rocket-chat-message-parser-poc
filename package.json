@@ -6,8 +6,10 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "benchmark": "npm run build && node dist/benchmark.js",
+    "bundle-size": "npm run build && node dist/bundleSize.js",
     "compare": "npm run build && node dist/compareAst.js",
-    "examples": "npm run build && node dist/runExamples.js"
+    "examples": "npm run build && node dist/runExamples.js",
+    "latest-results": "npm run build && node dist/generateLatestResults.js"
   },
   "dependencies": {
     "chevrotain": "^11.0.3",

@@ -10,6 +10,7 @@ The goal is to compare:
 
 - correctness on the same AST contract
 - runtime performance on representative datasets
+- built-file size as a lightweight bundle-size proxy
 - fallback behavior for malformed inputs
 - maintainability tradeoffs
 
@@ -102,6 +103,22 @@ This prints:
 
 The terminal output is formatted to be screenshot-friendly for a proposal PDF.
 
+## Run bundle-size snapshot
+
+```bash
+npm run bundle-size
+```
+
+This reports the built-file size and gzip-compressed size for each isolated parser module.
+
+## Generate latest checked-in results
+
+```bash
+npm run latest-results
+```
+
+This refreshes `LATEST_RESULTS.md` with correctness output, benchmark output, and the bundle-size snapshot from one local run.
+
 ## Run example outputs
 
 ```bash
@@ -126,13 +143,23 @@ Use the output from `npm run benchmark` to copy the numbers into a small proposa
 
 | Dataset | Handwritten total ms | Handwritten ops/sec | Chevrotain total ms | Chevrotain ops/sec | Peggy total ms | Peggy ops/sec |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Short | 100.99 | 792,124 | 519.29 | 154,057 | 587.57 | 136,154 |
-| Medium | 85.88 | 465,752 | 694.76 | 57,573 | 760.99 | 52,563 |
-| Long | 168.31 | 178,243 | 1566.37 | 19,153 | 1183.75 | 25,343 |
-| Malformed | 58.97 | 1,356,523 | 475.57 | 168,221 | 446.54 | 179,157 |
-| Overall | 340.88 | 674,726 | 3064.22 | 75,060 | 2704.38 | 85,047 |
+| Short | 57.02 | 1,402,913 | 232.27 | 344,432 | 304.39 | 262,820 |
+| Medium | 54.50 | 733,915 | 380.62 | 105,092 | 393.76 | 101,584 |
+| Long | 95.87 | 312,937 | 831.16 | 36,094 | 962.94 | 31,155 |
+| Malformed | 37.75 | 2,118,930 | 391.95 | 204,107 | 459.67 | 174,038 |
+| Overall | 319.87 | 719,041 | 2590.79 | 88,776 | 2382.00 | 96,557 |
 
 These numbers are from one local run and should be refreshed on your machine before you use them in the proposal.
+
+## Screenshot-friendly bundle-size snapshot
+
+| Parser | Built file | Raw bytes | Gzip bytes |
+| --- | --- | ---: | ---: |
+| Handwritten | `handwrittenParser.js` | 3,275 | 962 |
+| Chevrotain | `chevrotainParser.js` | 3,909 | 980 |
+| Peggy | `peggyParser.js` | 3,774 | 1,386 |
+
+These are built-file snapshots for the isolated parser modules, not full application bundle sizes.
 
 ## Design Notes
 
